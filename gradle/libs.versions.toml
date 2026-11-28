@@ -3,17 +3,18 @@ quarkus = "3.40.1.2"
 errorprone = "2.53.0"
 jdbf = "2.2.4"
 retrofit = "3.0.0"
+jackson = "2.22.3" # Override the Quarkus BOM version to address CVEs.
 versions_plugin= "0.67.0"
 
 [libraries]
 errorprone_annotations = { module = "com.google.errorprone:error_prone_annotations" }
 errorprone_core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
 
-jackson-bind = { module = "com.fasterxml.jackson.core:jackson-databind" }
-jackson-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml" }
-jackson-xml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-xml" }
-jackson-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" }
-jackson-jdk8 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jdk8" }
+jackson-bind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-yaml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml", version.ref = "jackson" }
+jackson-xml = { module = "com.fasterxml.jackson.dataformat:jackson-dataformat-xml", version.ref = "jackson" }
+jackson-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
+jackson-jdk8 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jdk8", version.ref = "jackson" }
 
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 retrofit-jackson = { module = "com.squareup.retrofit2:converter-jackson", version.ref = "retrofit" }
