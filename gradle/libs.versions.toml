@@ -23,7 +23,7 @@ quarkus-rest-jackson = { module = "io.quarkus:quarkus-rest-jackson" }
 quarkus-config-yaml = { module = "io.quarkus:quarkus-config-yaml" }
 quarkus-smallrye-health = { module = "io.quarkus:quarkus-smallrye-health" }
 jdbf = { module = "com.github.spyhunter99:jdbf", version.ref = "jdbf" }
-guava = { module = "com.google.guava:guava", version = "33.4.8-jre" }
+guava = { module = "com.google.guava:guava" }
 
 junit-bom = { module = "org.junit:junit-bom" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
