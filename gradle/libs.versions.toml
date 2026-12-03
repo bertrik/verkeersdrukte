@@ -1,5 +1,5 @@
 [versions]
-quarkus = "3.40.1.2"
+quarkus = "3.40.2"
 errorprone = "2.53.0"
 jdbf = "2.2.4"
 retrofit = "3.0.0"
