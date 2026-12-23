@@ -17,19 +17,6 @@ gradle.taskGraph.whenReady { graph ->
 }
 
 allprojects {
-    configurations.configureEach {
-        resolutionStrategy.force(
-            "com.fasterxml.jackson.core:jackson-annotations:2.22",
-            "com.fasterxml.jackson.core:jackson-core:${libs.versions.jackson.get()}",
-            "com.fasterxml.jackson.core:jackson-databind:${libs.versions.jackson.get()}",
-            "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${libs.versions.jackson.get()}",
-            "com.fasterxml.jackson.dataformat:jackson-dataformat-xml:${libs.versions.jackson.get()}",
-            "com.fasterxml.jackson.datatype:jackson-datatype-jdk8:${libs.versions.jackson.get()}",
-            "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${libs.versions.jackson.get()}",
-            "com.fasterxml.jackson.module:jackson-module-parameter-names:${libs.versions.jackson.get()}"
-        )
-    }
-
     repositories {
         mavenCentral()
     }
@@ -68,6 +55,7 @@ allprojects {
 
 subprojects {
     dependencies {
-        implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:${libs.versions.quarkus.get()}"))
+        implementation(platform("io.quarkus.platform:quarkus-bom:${libs.versions.quarkus.get()}"))
+        implementation(platform(libs.jackson.bom))
     }
 }
